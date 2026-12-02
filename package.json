@@ -3,9 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Politiloggen Light & Dark basemap styles (MapLibre + OpenFreeMap)",
+  "description": "Politiloggen Light/Dark basemap + onboarding district/kommune selection map",
   "scripts": {
     "generate:styles": "node scripts/generate-styles.mjs",
+    "generate:geo": "python3 scripts/build-onboarding-geo.py",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

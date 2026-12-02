@@ -1,21 +1,29 @@
-# Politiloggen basemap
+# Politiloggen map
 
-MapLibre Style Spec basemaps for **Politiloggen** — Light and Dark as one design system. Basemap only (no incident markers, filters, or search UI).
+MapLibre Style Spec basemaps for **Politiloggen** (Light + Dark), plus an **onboarding selection map** for choosing police districts and municipalities to follow.
 
 ## Quick start
 
 ```bash
-cd project/politiloggen-map
 npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Default view: Oslo. Use **Mørk / Lys** to toggle themes (center and zoom are preserved). Current zoom is shown in the chrome.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Starts at a Norway-wide overview with tappable political districts. Use **Mørk / Lys** to toggle themes.
 
 ```bash
 npm run build    # production bundle → dist/
 npm run preview  # serve dist/
 ```
+
+## Onboarding map
+
+1. Norway-wide view with clear district borders
+2. Tap a district → soft `fitBounds` focus (does **not** auto-select municipalities)
+3. Municipality borders/names appear only for the focused district
+4. Tap municipalities to follow, or use **Følg hele distriktet**
+5. Selections persist (localStorage) when returning to Norway / switching districts
+6. Visual states (blue scale only): **lighter/mid blue + thicker stroke** = active focus; **deeper/denser blue** = selected to follow
 
 ## Project layout
 
@@ -24,9 +32,40 @@ npm run preview  # serve dist/
 | `styles/light.json` | Politiloggen Light (Maputnik-compatible) |
 | `styles/dark.json` | Politiloggen Dark (Maputnik-compatible) |
 | `src/tokens.json` | Shared palette tokens (reference) |
-| `scripts/generate-styles.mjs` | Regenerates both styles from tokens |
-| `src/main.js` | Minimal Vite preview (toggle + zoom) |
-| `index.html` | Preview shell |
+| `src/overlay-colors.js` | Onboarding overlay colors (light/dark) |
+| `src/onboarding-layers.js` | MapLibre overlay layers + filters |
+| `src/main.js` | Onboarding preview app |
+| `public/data/` | Tidy local GeoJSON + attribution/validation |
+| `scripts/generate-styles.mjs` | Regenerates both basemap styles from tokens |
+| `scripts/build-onboarding-geo.py` | Builds overlay GeoJSON from Geonorge downloads |
+| `data/VALIDATION.md` | Kommune↔distrikt validation notes |
+
+## Geo data
+
+Shipped under `public/data/` (no live WFS on every open):
+
+| File | Contents |
+|------|----------|
+| `districts.geojson` | Current Politidistrikt polygons (incl. Sysselmesteren) |
+| `municipalities.geojson` | Kommuner with `kommunenummer` + `districtId` |
+| `district-municipality-map.json` | Lookup both ways |
+| `geo-attribution.json` | Source, license, fetch date, simplification |
+| `validation-report.json` | Assignment stats / anomalies |
+
+### Sources
+
+- **Politisoner og -distrikter** (Politi- og lensmannsetaten / Kartverket) — Geonorge UUID `cf2f458c-8648-45cd-b106-d63a72686f95`
+- **Administrative enheter kommuner** (Kartverket) — Geonorge UUID `041f1e6e-bdbc-4091-b48f-8a5990f3cc5b`
+
+License: NLOD / åpne data via Geonorge. Attribution: © Politi- og lensmannsetaten / Kartverket (Geonorge); basemap © OpenStreetMap / OpenMapTiles / OpenFreeMap.
+
+Municipalities are assigned to districts by **geometry intersection area** (EPSG:3035), not by name or fylke. See `data/VALIDATION.md` for SSB cross-check notes.
+
+Rebuild (requires raw Geonorge downloads — see script header):
+
+```bash
+python3 scripts/build-onboarding-geo.py
+```
 
 ## Stack
 
@@ -42,7 +81,7 @@ npm run preview  # serve dist/
 
 ### Shared hierarchy
 
-Both modes share the same layer order and zoom logic:
+Both modes share the same basemap layer order and zoom logic:
 
 1. Land / landcover / parks  
 2. Water & waterways  
@@ -59,21 +98,16 @@ Dark is **not** an invert of light: land is warm charcoal (`#1C1B1A`); roads and
 | Role | Light | Dark |
 |------|-------|------|
 | Land | `#F3F4F5` | `#1C1B1A` |
-| Water | `#A9B7C4` (desaturated blue-grey) | `#2E3844` (lifted slate) |
-| Parks | `#D4DCD4` (muted green-grey) | `#252B27` |
+| Water | `#A9B7C4` | `#2E3844` |
+| Parks | `#D4DCD4` | `#252B27` |
 | Buildings | `#DDDFE1` | `#2C2B29` |
-| Minor roads | `#C5C8CC` | `#3E3D3A` |
 | Labels | `#24272B` | `#E6E1DF` |
+| Chrome accent | `#0B6BCB` | `#74A9FF` |
+| Active district focus | `#0B6BCB` | `#B7DBFF` |
+| Selected / follow | `#053D7A` | `#74A9FF` |
+| Selected strong (kommune border) | `#04315F` | `#9ECBFF` |
 
-**Reserved accent** (not used on the basemap): Light `#0B6BCB`, Dark `#74A9FF` — for future incident overlays. See `src/tokens.json`.
-
-### What is emphasized / hidden
-
-- **Emphasized:** place hierarchy (country → city → neighbourhood), street network readability, calm water/land contrast suitable behind markers.
-- **De-emphasized / omitted:** commercial **POIs** (no `poi` layers), paths until z14, buildings until z13, sprite road shields (text-only refs — OFM `road_*` sprites wash out in dark), railways muted, aerodrome icons omitted.
-- Place labels prefer local `name` / `name:latin` over `name_en` (better for Norway).
-
-## Edit in Maputnik
+## Edit basemap in Maputnik
 
 1. Open [https://maputnik.github.io/editor/](https://maputnik.github.io/editor/)
 2. Open → upload `styles/light.json` or `styles/dark.json`
@@ -84,20 +118,6 @@ Dark is **not** an invert of light: land is warm charcoal (`#1C1B1A`); roads and
 npm run generate:styles
 ```
 
-Styles are independently editable; regenerating overwrites them from the script.
-
 ## Attribution
 
-Styles must preserve OpenFreeMap / OpenMapTiles / OpenStreetMap attribution (included on the `openmaptiles` source and shown by MapLibre’s attribution control).
-
-## Preview checklist
-
-Evaluate both modes at:
-
-| View | Approx. center / zoom |
-|------|------------------------|
-| Norway overview | `[8.5, 64.0]` / z4.5 |
-| Greater Oslo | `[10.75, 59.91]` / z9 |
-| Oslo city | `[10.75, 59.91]` / z11–12 |
-| Grünerløkka | `[10.76, 59.92]` / z14–15 |
-| Rodeløkka | `[10.77, 59.93]` / z15–16 |
+Styles must preserve OpenFreeMap / OpenMapTiles / OpenStreetMap attribution. Overlay data must credit Geonorge / Kartverket / Politi- og lensmannsetaten (see `public/data/geo-attribution.json`).
