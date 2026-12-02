@@ -26,8 +26,11 @@ const styles = {
 }
 
 const STORAGE_KEY = 'politiloggen-onboarding-selection-v1'
+const VIEWPORT_KEY = 'politiloggen-preview-viewport-v1'
 
 let mode = 'light'
+/** @type {'desktop' | 'mobile'} */
+let viewportMode = 'desktop'
 let districts = null
 let municipalities = null
 let districtIndex = new Map()
@@ -66,6 +69,7 @@ map.addControl(
 )
 
 const toggle = document.getElementById('theme-toggle')
+const viewportToggle = document.getElementById('viewport-toggle')
 const zoomDisplay = document.getElementById('zoom-display')
 const themeMeta = document.querySelector('meta[name="theme-color"]')
 const focusBlock = document.getElementById('focus-block')
@@ -88,6 +92,38 @@ function applyThemeChrome() {
   toggle.textContent = mode === 'light' ? 'Mørk' : 'Lys'
   toggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false')
   themeMeta.setAttribute('content', mode === 'light' ? '#F3F4F5' : '#1C1B1A')
+}
+
+function applyViewportChrome() {
+  const mobile = viewportMode === 'mobile'
+  document.documentElement.dataset.viewport = viewportMode
+  viewportToggle.textContent = mobile ? 'Desktop' : 'Mobil'
+  viewportToggle.setAttribute('aria-pressed', mobile ? 'true' : 'false')
+  try {
+    localStorage.setItem(VIEWPORT_KEY, viewportMode)
+  } catch {
+    /* ignore */
+  }
+  // MapLibre needs an explicit resize after the container size changes
+  requestAnimationFrame(() => {
+    map.resize()
+    setTimeout(() => map.resize(), 220)
+  })
+}
+
+function restoreViewport() {
+  try {
+    const stored = localStorage.getItem(VIEWPORT_KEY)
+    if (stored === 'mobile' || stored === 'desktop') viewportMode = stored
+  } catch {
+    /* ignore */
+  }
+}
+
+function switchViewport() {
+  viewportMode = viewportMode === 'mobile' ? 'desktop' : 'mobile'
+  applyViewportChrome()
+  announce(viewportMode === 'mobile' ? 'Mobil forhåndsvisning' : 'Skrivebordsvisning')
 }
 
 function announce(message) {
@@ -144,11 +180,12 @@ function flyToDistrict(districtId) {
   const feature = districtIndex.get(districtId)
   if (!feature) return
   const bounds = boundsFromFeature(feature)
+  const mobilePreview = viewportMode === 'mobile'
   map.fitBounds(bounds, {
     padding: {
-      top: 72,
-      bottom: 72,
-      left: window.innerWidth < 720 ? 28 : 340,
+      top: mobilePreview ? 88 : 72,
+      bottom: mobilePreview ? 220 : 72,
+      left: mobilePreview || window.innerWidth < 720 ? 28 : 340,
       right: 28,
     },
     duration: 1100,
@@ -409,6 +446,7 @@ function wireMapInteraction() {
 }
 
 toggle.addEventListener('click', switchTheme)
+viewportToggle.addEventListener('click', switchViewport)
 btnNorway.addEventListener('click', () => setFocusedDistrict(null))
 btnFollowDistrict.addEventListener('click', () => {
   if (focusedDistrictId) toggleFollowDistrict(focusedDistrictId)
@@ -430,7 +468,9 @@ map.on('move', updateZoom)
 
 map.on('load', async () => {
   updateZoom()
+  restoreViewport()
   applyThemeChrome()
+  applyViewportChrome()
   restoreSelection()
   try {
     await loadGeo()
@@ -459,6 +499,15 @@ window.__setTheme = (next) => {
   if (next !== 'light' && next !== 'dark') return
   if (next === mode) return
   switchTheme()
+}
+window.__setViewport = (next) => {
+  if (next !== 'mobile' && next !== 'desktop') return
+  if (next === viewportMode) {
+    applyViewportChrome()
+    return
+  }
+  viewportMode = next
+  applyViewportChrome()
 }
 window.__onboarding = {
   focusDistrict: (id) => setFocusedDistrict(String(id)),

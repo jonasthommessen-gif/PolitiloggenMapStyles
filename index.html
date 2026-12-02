@@ -7,60 +7,75 @@
     <title>Politiloggen — velg områder</title>
   </head>
   <body>
-    <div id="map" role="application" aria-label="Kart for valg av politidistrikt og kommuner"></div>
+    <div class="desk" id="desk">
+      <div class="phone" id="phone">
+        <div class="phone-frame" aria-hidden="false">
+          <div class="phone-side phone-side-left" aria-hidden="true"></div>
+          <div class="phone-side phone-side-right" aria-hidden="true"></div>
+          <div class="phone-island" aria-hidden="true"></div>
+          <div class="phone-screen" id="app-root">
+            <div id="map" role="application" aria-label="Kart for valg av politidistrikt og kommuner"></div>
 
-    <header class="chrome" aria-live="polite">
-      <div class="brand">Politiloggen</div>
-      <div class="controls">
-        <button type="button" id="theme-toggle" aria-pressed="false">Mørk</button>
-        <div class="zoom" id="zoom-display" title="Zoomnivå">z —</div>
-      </div>
-    </header>
+            <header class="chrome" aria-live="polite">
+              <div class="brand">Politiloggen</div>
+              <div class="controls">
+                <button type="button" id="viewport-toggle" aria-pressed="false" title="Bytt mellom mobil- og skrivebordsvisning">
+                  Mobil
+                </button>
+                <button type="button" id="theme-toggle" aria-pressed="false">Mørk</button>
+                <div class="zoom" id="zoom-display" title="Zoomnivå">z —</div>
+              </div>
+            </header>
 
-    <aside class="panel" aria-labelledby="panel-title">
-      <div class="panel-head">
-        <h1 id="panel-title">Velg områder å følge</h1>
-        <p class="panel-lead" id="panel-lead">
-          Trykk på et politidistrikt for å zoome inn. Velg kommuner, eller følg hele distriktet.
-        </p>
-      </div>
+            <aside class="panel" aria-labelledby="panel-title">
+              <div class="panel-head">
+                <h1 id="panel-title">Velg områder å følge</h1>
+                <p class="panel-lead" id="panel-lead">
+                  Trykk på et politidistrikt for å zoome inn. Velg kommuner, eller følg hele distriktet.
+                </p>
+              </div>
 
-      <div class="panel-focus" id="focus-block" hidden>
-        <div class="focus-row">
-          <div>
-            <div class="focus-label">Aktivt distrikt</div>
-            <div class="focus-name" id="focus-name">—</div>
+              <div class="panel-focus" id="focus-block" hidden>
+                <div class="focus-row">
+                  <div>
+                    <div class="focus-label">Aktivt distrikt</div>
+                    <div class="focus-name" id="focus-name">—</div>
+                  </div>
+                  <button type="button" class="btn ghost" id="btn-norway" title="Vis hele Norge">
+                    Hele Norge
+                  </button>
+                </div>
+                <div class="focus-actions">
+                  <button type="button" class="btn primary" id="btn-follow-district">
+                    Følg hele distriktet
+                  </button>
+                  <button type="button" class="btn ghost" id="btn-unfollow-district" hidden>
+                    Fjern distrikt
+                  </button>
+                </div>
+              </div>
+
+              <div class="legend" aria-hidden="true">
+                <div class="legend-item"><span class="swatch active"></span> Aktivt fokus</div>
+                <div class="legend-item"><span class="swatch selected"></span> Valgt å følge</div>
+              </div>
+
+              <section class="selection" aria-labelledby="selection-title">
+                <div class="selection-head">
+                  <h2 id="selection-title">Dine valg</h2>
+                  <button type="button" class="btn link" id="btn-clear" disabled>Tøm</button>
+                </div>
+                <p class="selection-empty" id="selection-empty">Ingen områder valgt ennå.</p>
+                <ul class="selection-list" id="selection-list"></ul>
+              </section>
+
+              <p class="sr-only" id="live-status" aria-live="polite"></p>
+            </aside>
           </div>
-          <button type="button" class="btn ghost" id="btn-norway" title="Vis hele Norge">
-            Hele Norge
-          </button>
-        </div>
-        <div class="focus-actions">
-          <button type="button" class="btn primary" id="btn-follow-district">
-            Følg hele distriktet
-          </button>
-          <button type="button" class="btn ghost" id="btn-unfollow-district" hidden>
-            Fjern distrikt
-          </button>
+          <div class="phone-home" aria-hidden="true"></div>
         </div>
       </div>
-
-      <div class="legend" aria-hidden="true">
-        <div class="legend-item"><span class="swatch active"></span> Aktivt fokus</div>
-        <div class="legend-item"><span class="swatch selected"></span> Valgt å følge</div>
-      </div>
-
-      <section class="selection" aria-labelledby="selection-title">
-        <div class="selection-head">
-          <h2 id="selection-title">Dine valg</h2>
-          <button type="button" class="btn link" id="btn-clear" disabled>Tøm</button>
-        </div>
-        <p class="selection-empty" id="selection-empty">Ingen områder valgt ennå.</p>
-        <ul class="selection-list" id="selection-list"></ul>
-      </section>
-
-      <p class="sr-only" id="live-status" aria-live="polite"></p>
-    </aside>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
