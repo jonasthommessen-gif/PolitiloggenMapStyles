@@ -19,7 +19,12 @@
             <header class="chrome" aria-live="polite">
               <div class="brand">Politiloggen</div>
               <div class="controls">
-                <button type="button" id="viewport-toggle" aria-pressed="false" title="Bytt mellom mobil- og skrivebordsvisning">
+                <button
+                  type="button"
+                  id="viewport-toggle"
+                  aria-pressed="false"
+                  title="Bytt mellom mobil- og skrivebordsvisning"
+                >
                   Mobil
                 </button>
                 <button type="button" id="theme-toggle" aria-pressed="false">Mørk</button>
@@ -27,50 +32,85 @@
               </div>
             </header>
 
-            <aside class="panel" aria-labelledby="panel-title">
-              <div class="panel-head">
-                <h1 id="panel-title">Velg områder å følge</h1>
-                <p class="panel-lead" id="panel-lead">
-                  Trykk på et politidistrikt for å zoome inn. Velg kommuner, eller følg hele distriktet.
-                </p>
+            <aside class="sheet" id="sheet" aria-labelledby="sheet-title">
+              <div class="sheet-handle" aria-hidden="true"></div>
+
+              <div class="sheet-head">
+                <h1 id="sheet-title">Velg områder</h1>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="btn-help"
+                  aria-expanded="false"
+                  aria-controls="sheet-hint"
+                  title="Vis hjelp"
+                >
+                  ?
+                </button>
               </div>
 
-              <div class="panel-focus" id="focus-block" hidden>
-                <div class="focus-row">
-                  <div>
-                    <div class="focus-label">Aktivt distrikt</div>
-                    <div class="focus-name" id="focus-name">—</div>
+              <p class="sheet-hint" id="sheet-hint" hidden>
+                Trykk på et politidistrikt for å zoome inn. Følg hele distriktet, eller enkeltkommuner.
+                Blå markering = aktivt fokus; dypere blå = valgt å følge.
+              </p>
+
+              <div class="search" role="search">
+                <label class="sr-only" for="search-input">Søk etter distrikt eller kommune</label>
+                <input
+                  id="search-input"
+                  type="search"
+                  autocomplete="off"
+                  enterkeyhint="search"
+                  placeholder="Søk distrikt eller kommune"
+                />
+                <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+              </div>
+
+              <div class="focus-strip" id="focus-block" hidden>
+                <button type="button" class="btn ghost focus-back" id="btn-norway">← Norge</button>
+                <div class="focus-meta">
+                  <div class="focus-label">Aktivt distrikt</div>
+                  <div class="focus-name" id="focus-name">—</div>
+                </div>
+                <button type="button" class="btn primary focus-cta" id="btn-follow-district">
+                  Følg hele
+                </button>
+                <button type="button" class="btn ghost focus-cta" id="btn-unfollow-district" hidden>
+                  Følger ✓
+                </button>
+              </div>
+
+              <section class="picks" aria-labelledby="picks-summary-label">
+                <button
+                  type="button"
+                  class="picks-summary"
+                  id="picks-toggle"
+                  aria-expanded="false"
+                  aria-controls="picks-body"
+                >
+                  <span class="picks-summary-main">
+                    <span id="picks-summary-label">Dine valg</span>
+                    <span class="picks-badge" id="picks-badge" hidden>0</span>
+                  </span>
+                  <span class="picks-summary-sub" id="picks-sub">Ingen områder ennå</span>
+                  <span class="picks-chevron" id="picks-chevron" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="picks-body" id="picks-body" hidden>
+                  <div class="picks-toolbar">
+                    <button type="button" class="btn link" id="btn-clear" disabled>Tøm alle</button>
                   </div>
-                  <button type="button" class="btn ghost" id="btn-norway" title="Vis hele Norge">
-                    Hele Norge
-                  </button>
+                  <div class="picks-groups" id="picks-groups"></div>
                 </div>
-                <div class="focus-actions">
-                  <button type="button" class="btn primary" id="btn-follow-district">
-                    Følg hele distriktet
-                  </button>
-                  <button type="button" class="btn ghost" id="btn-unfollow-district" hidden>
-                    Fjern distrikt
-                  </button>
-                </div>
-              </div>
-
-              <div class="legend" aria-hidden="true">
-                <div class="legend-item"><span class="swatch active"></span> Aktivt fokus</div>
-                <div class="legend-item"><span class="swatch selected"></span> Valgt å følge</div>
-              </div>
-
-              <section class="selection" aria-labelledby="selection-title">
-                <div class="selection-head">
-                  <h2 id="selection-title">Dine valg</h2>
-                  <button type="button" class="btn link" id="btn-clear" disabled>Tøm</button>
-                </div>
-                <p class="selection-empty" id="selection-empty">Ingen områder valgt ennå.</p>
-                <ul class="selection-list" id="selection-list"></ul>
               </section>
 
               <p class="sr-only" id="live-status" aria-live="polite"></p>
             </aside>
+
+            <div class="toast" id="toast" hidden role="status" aria-live="polite">
+              <span class="toast-msg" id="toast-msg"></span>
+              <button type="button" class="btn link toast-undo" id="toast-undo">Angre</button>
+            </div>
           </div>
           <div class="phone-home" aria-hidden="true"></div>
         </div>
