@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Starts at a Norway-wide overview with tappable political districts. Use **Mørk / Lys** to toggle themes.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Starts at a Norway-wide overview with tappable political districts. Use **Mørk / Lys** to toggle themes, and **Mobil / Desktop** for an iPhone-frame preview (~390×844).
 
 ```bash
 npm run build    # production bundle → dist/
