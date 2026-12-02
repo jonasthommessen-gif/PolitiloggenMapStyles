@@ -147,7 +147,7 @@ export function addOnboardingLayers(map, { districts, municipalities, mode }) {
     source: DISTRICT_SRC,
     paint: {
       'line-color': c.selectedDistrictBorder,
-      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2, 7, 3.2],
+      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.8, 7, 2.8],
       'line-opacity': 1,
     },
     filter: ['==', ['get', 'id'], ''],
@@ -158,8 +158,9 @@ export function addOnboardingLayers(map, { districts, municipalities, mode }) {
     type: 'line',
     source: DISTRICT_SRC,
     paint: {
+      // Thicker than selected so focus stays readable within the same blue family
       'line-color': c.activeBorder,
-      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2.4, 7, 4],
+      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 2.8, 7, 4.4],
       'line-opacity': 1,
     },
     filter: ['==', ['get', 'id'], ''],

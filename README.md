@@ -23,7 +23,7 @@ npm run preview  # serve dist/
 3. Municipality borders/names appear only for the focused district
 4. Tap municipalities to follow, or use **Følg hele distriktet**
 5. Selections persist (localStorage) when returning to Norway / switching districts
-6. Visual states: **amber** = active focus, **teal** = selected to follow (not blue alone)
+6. Visual states (blue scale only): **lighter/mid blue + thicker stroke** = active focus; **deeper/denser blue** = selected to follow
 
 ## Project layout
 
@@ -103,8 +103,9 @@ Dark is **not** an invert of light: land is warm charcoal (`#1C1B1A`); roads and
 | Buildings | `#DDDFE1` | `#2C2B29` |
 | Labels | `#24272B` | `#E6E1DF` |
 | Chrome accent | `#0B6BCB` | `#74A9FF` |
-| Active district focus | `#C47030` | `#E8A860` |
-| Selected / follow | `#1C785C` | `#6EC4A0` |
+| Active district focus | `#0B6BCB` | `#B7DBFF` |
+| Selected / follow | `#053D7A` | `#74A9FF` |
+| Selected strong (kommune border) | `#04315F` | `#9ECBFF` |
 
 ## Edit basemap in Maputnik
 

@@ -9,8 +9,8 @@
   --focus: #0b6bcb;
   --panel-bg: rgba(255, 255, 255, 0.94);
   --panel-shadow: 0 10px 30px rgba(20, 24, 28, 0.08);
-  --selected: #1c785c;
-  --active: #c47030;
+  --selected: #053d7a;
+  --active: #0b6bcb;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -28,8 +28,8 @@ html[data-theme='dark'] {
   --focus: #74a9ff;
   --panel-bg: rgba(28, 27, 26, 0.94);
   --panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --selected: #6ec4a0;
-  --active: #e8a860;
+  --selected: #74a9ff;
+  --active: #b7dbff;
 }
 
 * {
@@ -206,7 +206,7 @@ body {
 }
 
 html[data-theme='dark'] .btn.primary {
-  color: #122018;
+  color: #121820;
 }
 
 .btn.primary:hover:not(:disabled) {
