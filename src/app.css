@@ -31,76 +31,16 @@ html[data-theme='dark'] {
 
 body {
   font-family: var(--font);
-  background: #d8dde3;
+  background: #cfd6de;
 }
 
-.preview-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(8px);
-}
-
-html[data-theme='dark'] .preview-bar {
-  background: rgba(28, 27, 26, 0.92);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-.preview-brand {
-  font-weight: 600;
-  color: var(--pl-text);
-}
-
-.preview-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.preview-actions button {
-  font: inherit;
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #fff;
-  color: var(--pl-body);
-  cursor: pointer;
-}
-
-html[data-theme='dark'] .preview-actions button {
-  background: #2a2927;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: var(--pl-body);
-}
-
+/* Phone-only stage: no preview chrome, no external attribution */
 .desk {
-  padding-top: 48px;
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.api-attribution {
-  margin: 12px 16px 24px;
-  max-width: 520px;
-  text-align: center;
-  font-size: 12px;
-  color: #5c636a;
-  line-height: 1.4;
-}
-
-.api-attribution a {
-  color: var(--pl-action);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
 }
 
 /* Screens */
@@ -391,7 +331,7 @@ html[data-theme='dark'] .check-row .box {
   margin-top: 0;
 }
 
-/* Map screen */
+/* Map screen — exploration only (no selection sheet) */
 .screen-map {
   background: #f2f4f5;
 }
@@ -404,8 +344,8 @@ html[data-theme='dark'] .check-row .box {
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding: 0 0 16px;
+  gap: 10px;
+  padding: 0 0 12px;
   pointer-events: none;
 }
 
@@ -413,10 +353,20 @@ html[data-theme='dark'] .check-row .box {
   pointer-events: auto;
 }
 
+.map-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
 .screen-map .back-chevron {
   margin: 0;
-  padding-left: 8px;
-  align-self: flex-start;
+}
+
+.screen-map .map-norway {
+  margin: 0;
+  font-size: 16px;
 }
 
 .map-search {
@@ -428,6 +378,7 @@ html[data-theme='dark'] .check-row .box {
   border-radius: 22.5px;
   background: var(--pl-search);
   position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .map-search input {
@@ -437,9 +388,56 @@ html[data-theme='dark'] .check-row .box {
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  color: var(--pl-muted);
+  color: var(--pl-text);
   outline: none;
   min-width: 0;
+}
+
+.map-search input::placeholder {
+  color: var(--pl-muted);
+}
+
+.search-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20, 24, 28, 0.14);
+  max-height: 240px;
+  overflow: auto;
+  z-index: 8;
+}
+
+.search-results button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--pl-body);
+  cursor: pointer;
+}
+
+.search-results button:hover {
+  background: var(--pl-tint);
+}
+
+.search-meta {
+  color: var(--pl-muted);
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 12px 14px;
+  color: var(--pl-muted);
+  font-size: 14px;
 }
 
 .screen-map #map {
@@ -448,13 +446,33 @@ html[data-theme='dark'] .check-row .box {
   top: 0;
 }
 
-.screen-map .sheet {
-  z-index: 6;
+/* Compact MapLibre chrome (no selection sheet) */
+.screen-map .maplibregl-ctrl-bottom-right {
+  bottom: 14px !important;
+  right: 10px !important;
+  margin-bottom: 0 !important;
 }
 
-.sheet-done {
-  margin: 8px 16px 12px;
-  width: calc(100% - 32px);
+.screen-map .maplibregl-ctrl-bottom-left {
+  bottom: 10px !important;
+  left: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.screen-map .maplibregl-ctrl-attrib {
+  max-width: 132px;
+  font-size: 9px;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.78) !important;
+}
+
+.screen-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 24px;
+}
+
+.screen-map .maplibregl-ctrl-attrib-inner {
+  max-height: 2.6em;
+  overflow: hidden;
 }
 
 /* Main feed */
@@ -747,28 +765,4 @@ html[data-theme='dark'] .settings-link {
   border: 0;
 }
 
-/* Desktop full-bleed: still show phone-ish content width on large screens when mobile mode off */
-html[data-viewport='desktop'] .phone-frame {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  border-radius: 0;
-  box-shadow: none;
-  border: 0;
-}
-
-html[data-viewport='desktop'] .phone-side,
-html[data-viewport='desktop'] .phone-island,
-html[data-viewport='desktop'] .phone-home {
-  display: none !important;
-}
-
-html[data-viewport='desktop'] .desk {
-  padding-top: 48px;
-  height: 100%;
-}
-
-html[data-viewport='desktop'] .phone,
-html[data-viewport='desktop'] .phone-screen {
-  height: calc(100vh - 48px);
-}
+/* Always phone frame — desktop mode intentionally removed */

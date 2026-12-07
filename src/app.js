@@ -13,13 +13,10 @@ import {
   isOnboardingDone,
   loadPrefs,
   markOnboardingDone,
-  resetOnboardingFlag,
   savePrefs,
   shortDistrictName,
 } from './prefs.js'
-import { initMapSelection } from './map-selection.js'
-
-const VIEWPORT_KEY = 'politiloggen-preview-viewport-v1'
+import { initMapExplore } from './map-explore.js'
 
 /** @type {'welcome'|'areas-intro'|'districts'|'map'|'kommuner'|'tema'|'notifications'|'main'} */
 let screen = 'welcome'
@@ -35,47 +32,18 @@ let districtsExtended = []
 let categories = []
 /** @type {string | null} */
 let kommuneDistrictId = null
-/** @type {ReturnType<typeof initMapSelection> | null} */
+/** @type {ReturnType<typeof initMapExplore> | null} */
 let mapApi = null
 let mapBooted = false
 
-/** @type {'desktop'|'mobile'} */
-let viewportMode = 'mobile'
-let themeMode = 'light'
-
-const viewportToggle = document.getElementById('viewport-toggle')
-const themeToggle = document.getElementById('theme-toggle')
-const resetOnboardingBtn = document.getElementById('btn-reset-onboarding')
 const mainScroll = document.getElementById('main-scroll')
 
 function applyChrome() {
-  document.documentElement.dataset.viewport = viewportMode
-  document.documentElement.dataset.theme = themeMode
-  viewportToggle.textContent = viewportMode === 'mobile' ? 'Desktop' : 'Mobil'
-  viewportToggle.setAttribute('aria-pressed', viewportMode === 'mobile' ? 'true' : 'false')
-  themeToggle.textContent = themeMode === 'light' ? 'Mørk' : 'Lys'
-  themeToggle.setAttribute('aria-pressed', themeMode === 'dark' ? 'true' : 'false')
-  document.querySelector('meta[name="theme-color"]')?.setAttribute(
-    'content',
-    themeMode === 'light' ? '#FFFFFF' : '#1C1B1A',
-  )
-  try {
-    localStorage.setItem(VIEWPORT_KEY, viewportMode)
-  } catch {
-    /* ignore */
-  }
-  mapApi?.setTheme(themeMode)
-  mapApi?.setViewport(viewportMode)
+  // Phone-only preview: always mobile frame, light theme for design match
+  document.documentElement.dataset.viewport = 'mobile'
+  document.documentElement.dataset.theme = 'light'
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#FFFFFF')
   mapApi?.resize()
-}
-
-function restoreChrome() {
-  try {
-    const v = localStorage.getItem(VIEWPORT_KEY)
-    if (v === 'mobile' || v === 'desktop') viewportMode = v
-  } catch {
-    /* ignore */
-  }
 }
 
 function showScreen(next) {
@@ -95,18 +63,12 @@ function showScreen(next) {
 }
 
 function ensureMap() {
-  if (mapBooted) return
+  if (mapBooted) {
+    mapApi?.resize()
+    return
+  }
   mapBooted = true
-  mapApi = initMapSelection({
-    mode: themeMode,
-    viewportMode,
-    onSelectionChange(sel) {
-      prefs.districtIds = sel.districts.map(String)
-      prefs.kommuneIds = sel.kommuner.map(String)
-      savePrefs(prefs)
-    },
-  })
-  mapApi.setSelection(prefs.districtIds, prefs.kommuneIds)
+  mapApi = initMapExplore()
 }
 
 async function loadReferenceData() {
@@ -185,7 +147,6 @@ function toggleDistrict(districtId) {
     prefs.kommuneIds = prefs.kommuneIds.filter((k) => !muniIds.includes(k))
   }
   savePrefs(prefs)
-  mapApi?.setSelection(prefs.districtIds, prefs.kommuneIds)
   renderDistrictList()
 }
 
@@ -199,7 +160,6 @@ function toggleAllDistricts() {
     prefs.kommuneIds = []
   }
   savePrefs(prefs)
-  mapApi?.setSelection(prefs.districtIds, prefs.kommuneIds)
   renderDistrictList()
 }
 
@@ -290,7 +250,6 @@ function toggleKommune(kommuneId) {
     }
   }
   savePrefs(prefs)
-  mapApi?.setSelection(prefs.districtIds, prefs.kommuneIds)
   renderKommuneList()
 }
 
@@ -307,7 +266,6 @@ function toggleAllKommuner() {
     prefs.kommuneIds = prefs.kommuneIds.filter((id) => !muniIds.includes(id))
   }
   savePrefs(prefs)
-  mapApi?.setSelection(prefs.districtIds, prefs.kommuneIds)
   renderKommuneList()
 }
 
@@ -499,7 +457,7 @@ async function renderMain() {
       loading.textContent =
         err?.code === 429
           ? 'Politiloggen rate limit (120/time). Prøv igjen snart.'
-          : 'Kunne ikke hente Politiloggen. Sjekk nett / proxy (/politiloggen-api).'
+                      : 'Kunne ikke hente Politiloggen. Sjekk nett / API-proxy (/api/politiloggen).'
     }
   }
 }
@@ -565,19 +523,6 @@ function finishOnboarding() {
 }
 
 // Events
-viewportToggle.addEventListener('click', () => {
-  viewportMode = viewportMode === 'mobile' ? 'desktop' : 'mobile'
-  applyChrome()
-})
-themeToggle.addEventListener('click', () => {
-  themeMode = themeMode === 'light' ? 'dark' : 'light'
-  applyChrome()
-})
-resetOnboardingBtn.addEventListener('click', () => {
-  resetOnboardingFlag()
-  showScreen('welcome')
-})
-
 document.getElementById('app-root').addEventListener('click', async (e) => {
   const t = e.target.closest('[data-action], [data-tab], [data-all], [data-toggle-district], [data-open-kommuner], [data-all-kommuner], [data-kommune], [data-all-tema], [data-tema], [data-segment], [data-expand], [data-share]')
   if (!t) return
@@ -655,10 +600,6 @@ document.getElementById('app-root').addEventListener('click', async (e) => {
     case 'open-map':
       showScreen('map')
       break
-    case 'map-done':
-      showScreen('districts')
-      renderDistrictList()
-      break
     case 'save-districts':
       showScreen('tema')
       break
@@ -711,7 +652,6 @@ styleBoost.textContent = `
 document.head.appendChild(styleBoost)
 
 async function boot() {
-  restoreChrome()
   applyChrome()
 
   await loadReferenceData()

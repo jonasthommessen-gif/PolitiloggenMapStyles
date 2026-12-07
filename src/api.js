@@ -4,11 +4,13 @@
  * Source (Politiet.no): https://www.politiet.no/siste-nytt/rss
  * License: NLOD 2.0 — attribute Politiet + link www.politiet.no/politiloggen
  *
- * Browser calls go through same-origin `/politiloggen-api` (Vite/dev + server.mjs)
- * because api.politiloggen.politiet.no does not send Access-Control-Allow-Origin.
+ * Browser calls go through same-origin `/api/politiloggen` (Vite + server.mjs +
+ * optional `/api/politiloggen` serverless handler) because
+ * api.politiloggen.politiet.no does not send Access-Control-Allow-Origin.
  */
 
-const API_BASE = '/politiloggen-api'
+/** Same-origin proxy path used by Express `server.mjs` and `api/politiloggen`. */
+const API_BASE = '/api/politiloggen'
 
 /** @param {Record<string, string | number | boolean | Array<string|number> | undefined>} params */
 function buildUrl(path, params = {}) {
@@ -27,10 +29,7 @@ function buildUrl(path, params = {}) {
 async function getJson(path, params) {
   const url = buildUrl(`${API_BASE}${path}`, params)
   const res = await fetch(url, {
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'PolitiloggenMapStyles-preview/1.0 (educational; contact via GitHub)',
-    },
+    headers: { Accept: 'application/json' },
   })
   if (res.status === 429) {
     const err = new Error('Politiloggen rate limit (429). Prøv igjen om litt.')

@@ -102,9 +102,9 @@ html[data-viewport='mobile'] .desk {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: calc(100% - 48px);
-  height: auto;
-  padding: 24px 16px 32px;
+  min-height: 100%;
+  height: 100%;
+  padding: 16px;
   background:
     radial-gradient(120% 80% at 50% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
     linear-gradient(165deg, #e8ecf0 0%, #cfd6de 55%, #b8c1cb 100%);
@@ -124,12 +124,11 @@ html[data-viewport='mobile'] .phone {
 
 html[data-viewport='mobile'] .phone-frame {
   position: relative;
-  width: 390px;
-  height: min(844px, calc(100vh - 96px));
+  width: min(390px, calc(100vw - 32px));
+  height: min(844px, calc(100vh - 32px));
   max-height: 844px;
   border-radius: 48px;
   padding: 12px;
-  /* Keep phone centered below the fixed preview bar */
   background: linear-gradient(160deg, #3a3a3c 0%, #1c1c1e 40%, #0f0f10 100%);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08) inset,
@@ -798,12 +797,15 @@ html[data-theme='dark'] .maplibregl-ctrl button.maplibregl-ctrl-compass .maplibr
   filter: invert(1) brightness(1.1);
 }
 
+/* Exploration map has no bottom sheet — keep zoom near the phone home indicator */
 html[data-viewport='mobile'] .maplibregl-ctrl-bottom-right {
-  margin-bottom: calc(58% + 20px);
+  margin-bottom: 18px;
 }
 
 html[data-viewport='mobile'] .maplibregl-ctrl-attrib {
-  max-width: 220px;
+  max-width: 148px;
+  font-size: 9px;
+  line-height: 1.2;
 }
 
 @media (max-width: 720px) {

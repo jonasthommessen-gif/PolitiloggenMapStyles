@@ -278,10 +278,10 @@ export function setKommuneDistrictFilter(map, districtId) {
     map.setFilter(id, filter)
     map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none')
   }
-  // selected kommune layers stay visible country-wide so selections remain visible
+  // Selected overlays only when a non-empty selection filter is applied elsewhere
   for (const id of ['kommune-selected-fill', 'kommune-selected-border']) {
     if (!map.getLayer(id)) continue
-    map.setLayoutProperty(id, 'visibility', 'visible')
+    map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none')
   }
 }
 
