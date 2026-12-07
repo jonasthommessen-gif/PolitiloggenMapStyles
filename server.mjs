@@ -29,7 +29,8 @@ app.use(
 )
 
 app.use(express.static(dist))
-app.get('*', (_req, res) => {
+// Express 5 path-to-regexp: named wildcard (not bare `*`)
+app.get('/{*path}', (_req, res) => {
   res.sendFile(path.join(dist, 'index.html'))
 })
 
