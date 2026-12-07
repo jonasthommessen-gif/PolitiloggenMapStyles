@@ -14,15 +14,6 @@
   </head>
   <body>
     <div class="desk" id="desk">
-      <div class="preview-bar" aria-label="Forhåndsvisning">
-        <span class="preview-brand">Politiloggen</span>
-        <div class="preview-actions">
-          <button type="button" id="viewport-toggle" aria-pressed="true">Desktop</button>
-          <button type="button" id="theme-toggle" aria-pressed="false">Mørk</button>
-          <button type="button" id="btn-reset-onboarding" title="Start onboarding på nytt">Onboarding</button>
-        </div>
-      </div>
-
       <div class="phone" id="phone">
         <div class="phone-frame">
           <div class="phone-side phone-side-left" aria-hidden="true"></div>
@@ -37,24 +28,28 @@
                 <img class="onboard-art" src="/assets/illustrations/welcome.png" alt="" width="302" height="302" />
                 <h1 class="onboard-title">Hold deg oppdatert på det som skjer der du bor</h1>
                 <p class="onboard-sub">Få siste nytt fra politiets operasjonssentraler.</p>
-                <button type="button" class="btn-sheriff" data-action="next">Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" /></button>
+                <button type="button" class="btn-sheriff" data-action="next">
+                  Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" />
+                </button>
                 <div class="dots" data-active="0" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
             </section>
 
-            <!-- Areas intro (Figma 472:9217) -->
+            <!-- Areas intro -->
             <section class="screen" id="screen-areas-intro" data-screen="areas-intro" hidden>
               <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
               <div class="onboard-body">
                 <img class="onboard-art" src="/assets/illustrations/onboarding-areas.png" alt="" width="302" height="302" />
                 <h1 class="onboard-title">Velg hvilke områder og hendelser du vil følge</h1>
                 <p class="onboard-sub">Du kan endre dette senere.</p>
-                <button type="button" class="btn-sheriff" data-action="next">Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" /></button>
+                <button type="button" class="btn-sheriff" data-action="next">
+                  Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" />
+                </button>
                 <div class="dots" data-active="1" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
             </section>
 
-            <!-- Districts list (Figma 472:9636) -->
+            <!-- Districts list -->
             <section class="screen screen-col" id="screen-districts" data-screen="districts" hidden>
               <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
               <div class="screen-scroll">
@@ -62,75 +57,48 @@
                 <button type="button" class="map-cta" data-action="open-map">
                   <img src="/assets/icons/map-icon.svg" alt="" width="22" height="22" />
                   <span>Usikker på politidistrikt?</span>
-                  <span class="map-cta-link">Se kart <img src="/assets/icons/arrow-forward-blue.svg" alt="" width="24" height="24" /></span>
+                  <span class="map-cta-link"
+                    >Se kart
+                    <img src="/assets/icons/arrow-forward-blue.svg" alt="" width="24" height="24"
+                  /></span>
                 </button>
                 <h2 class="section-title">Politidistrikter</h2>
                 <div class="check-list" id="district-list"></div>
               </div>
               <footer class="screen-footer row-between">
                 <button type="button" class="btn-text" data-action="back">Tilbake</button>
-                <button type="button" class="btn-sheriff" data-action="save-districts">Lagre <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" /></button>
+                <button type="button" class="btn-sheriff" data-action="save-districts">
+                  Lagre <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" />
+                </button>
               </footer>
               <div class="dots footer-dots" data-active="1" aria-hidden="true"><span></span><span></span><span></span></div>
             </section>
 
-            <!-- Map (Figma 473:9761) + existing MapLibre selection -->
+            <!-- Map: exploration only (Figma 473:9761) -->
             <section class="screen screen-map" id="screen-map" data-screen="map" hidden>
-              <div class="status-bar status-bar-on-map" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar status-bar-on-map" aria-hidden="true">
+                <span class="sb-time">18:21</span><span class="sb-icons"></span>
+              </div>
               <div class="map-top">
-                <button type="button" class="btn-text back-chevron" data-action="back">
-                  <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
-                </button>
+                <div class="map-top-row">
+                  <button type="button" class="btn-text back-chevron" data-action="back">
+                    <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
+                  </button>
+                  <button type="button" class="btn-text map-norway" id="btn-map-norway" hidden>Norge</button>
+                </div>
                 <div class="map-search" role="search">
                   <img src="/assets/icons/search.svg" alt="" width="18" height="18" />
                   <label class="sr-only" for="search-input">Søk etter kommune eller distrikt</label>
-                  <input id="search-input" type="search" autocomplete="off" placeholder="Søk etter kommune eller distrikt" />
+                  <input
+                    id="search-input"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Søk etter kommune eller distrikt"
+                  />
                   <ul class="search-results" id="search-results" role="listbox" hidden></ul>
                 </div>
               </div>
-              <div id="map" role="application" aria-label="Kart for valg av politidistrikt og kommuner"></div>
-              <aside class="sheet" id="sheet" aria-labelledby="sheet-title">
-                <div class="sheet-handle" aria-hidden="true"></div>
-                <div class="sheet-head">
-                  <h1 id="sheet-title">Dine valg</h1>
-                  <button type="button" class="icon-btn" id="btn-help" aria-expanded="false" aria-controls="sheet-hint" title="Vis hjelp">?</button>
-                </div>
-                <p class="sheet-hint" id="sheet-hint" hidden>
-                  Trykk på et politidistrikt for å zoome inn. Følg hele distriktet, eller enkeltkommuner.
-                </p>
-                <div class="focus-strip" id="focus-block" hidden>
-                  <button type="button" class="btn ghost focus-back" id="btn-norway">← Norge</button>
-                  <div class="focus-meta">
-                    <div class="focus-label">Aktivt distrikt</div>
-                    <div class="focus-name" id="focus-name">—</div>
-                  </div>
-                  <button type="button" class="btn primary focus-cta" id="btn-follow-district">Følg hele</button>
-                  <button type="button" class="btn ghost focus-cta" id="btn-unfollow-district" hidden>Følger ✓</button>
-                </div>
-                <section class="picks" aria-labelledby="picks-summary-label">
-                  <button type="button" class="picks-summary" id="picks-toggle" aria-expanded="false" aria-controls="picks-body">
-                    <span class="picks-summary-main">
-                      <span id="picks-summary-label">Dine valg</span>
-                      <span class="picks-badge" id="picks-badge" hidden>0</span>
-                    </span>
-                    <span class="picks-summary-sub" id="picks-sub">Ingen områder ennå</span>
-                    <span class="picks-chevron" id="picks-chevron" aria-hidden="true">▾</span>
-                  </button>
-                  <div class="picks-body" id="picks-body" hidden>
-                    <div class="picks-toolbar">
-                      <button type="button" class="btn link" id="btn-clear" disabled>Tøm alle</button>
-                    </div>
-                    <div class="picks-groups" id="picks-groups"></div>
-                  </div>
-                </section>
-                <button type="button" class="btn-sheriff sheet-done" data-action="map-done">Lagre områder</button>
-                <p class="sr-only" id="live-status" aria-live="polite"></p>
-              </aside>
-              <div class="toast" id="toast" hidden role="status" aria-live="polite">
-                <span class="toast-msg" id="toast-msg"></span>
-                <button type="button" class="btn link toast-undo" id="toast-undo">Angre</button>
-              </div>
-              <div class="zoom" id="zoom-display" hidden>z —</div>
+              <div id="map" role="application" aria-label="Kart for utforskning av politidistrikt og kommuner"></div>
             </section>
 
             <!-- Kommuner -->
@@ -147,7 +115,9 @@
                 <div class="check-list" id="kommune-list"></div>
               </div>
               <footer class="screen-footer col-center">
-                <button type="button" class="btn-sheriff wide" data-action="next">Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" /></button>
+                <button type="button" class="btn-sheriff wide" data-action="next">
+                  Neste <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" />
+                </button>
                 <button type="button" class="btn-text" data-action="skip-kommuner">Velg senere</button>
               </footer>
               <div class="dots footer-dots" data-active="1" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -167,7 +137,9 @@
                 <div class="check-list" id="tema-list"></div>
               </div>
               <footer class="screen-footer col-center">
-                <button type="button" class="btn-sheriff wide" data-action="save-tema">Lagre <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" /></button>
+                <button type="button" class="btn-sheriff wide" data-action="save-tema">
+                  Lagre <img src="/assets/icons/arrow-forward-white.svg" alt="" width="24" height="24" />
+                </button>
                 <button type="button" class="btn-text" data-action="skip-tema">Velg senere</button>
               </footer>
               <div class="dots footer-dots" data-active="0" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -186,23 +158,45 @@
               </div>
             </section>
 
-            <!-- Main app shell -->
+            <!-- Main app -->
             <section class="screen screen-main" id="screen-main" data-screen="main" hidden>
               <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
-              <div class="main-scroll" id="main-scroll">
-                <!-- filled by app.js -->
-              </div>
+              <div class="main-scroll" id="main-scroll"></div>
               <nav class="bottom-nav" aria-label="Hovednavigasjon">
                 <button type="button" class="nav-item active" data-tab="following">
-                  <img class="nav-icon" src="/assets/icons/home-filled.svg" alt="" width="24" height="24" data-outline="/assets/icons/home.svg" data-filled="/assets/icons/home-filled.svg" />
+                  <img
+                    class="nav-icon"
+                    src="/assets/icons/home-filled.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                    data-outline="/assets/icons/home.svg"
+                    data-filled="/assets/icons/home-filled.svg"
+                  />
                   <span>Jeg følger</span>
                 </button>
                 <button type="button" class="nav-item" data-tab="messages">
-                  <img class="nav-icon" src="/assets/icons/article.svg" alt="" width="24" height="24" data-outline="/assets/icons/article.svg" data-filled="/assets/icons/article-filled.svg" />
+                  <img
+                    class="nav-icon"
+                    src="/assets/icons/article.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                    data-outline="/assets/icons/article.svg"
+                    data-filled="/assets/icons/article-filled.svg"
+                  />
                   <span>Alle meldinger</span>
                 </button>
                 <button type="button" class="nav-item" data-tab="settings">
-                  <img class="nav-icon" src="/assets/icons/settings.svg" alt="" width="24" height="24" data-outline="/assets/icons/settings.svg" data-filled="/assets/icons/settings-filled.svg" />
+                  <img
+                    class="nav-icon"
+                    src="/assets/icons/settings.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                    data-outline="/assets/icons/settings.svg"
+                    data-filled="/assets/icons/settings-filled.svg"
+                  />
                   <span>Innstillinger</span>
                 </button>
               </nav>
@@ -213,13 +207,6 @@
         </div>
       </div>
     </div>
-
-    <p class="api-attribution">
-      Meldinger fra
-      <a href="https://www.politiet.no/politiloggen" target="_blank" rel="noopener noreferrer">Politiloggen (Politiet)</a>
-      · NLOD 2.0 · API
-      <a href="https://api.politiloggen.politiet.no" target="_blank" rel="noopener noreferrer">api.politiloggen.politiet.no</a>
-    </p>
 
     <script type="module" src="/src/app.js"></script>
   </body>
