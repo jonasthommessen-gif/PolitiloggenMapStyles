@@ -78,7 +78,6 @@ async function loadReferenceData() {
     categories = Array.isArray(cats) ? cats : []
   } catch (err) {
     console.warn('Kunne ikke hente distrikt/tema fra API, bruker lokal geo.', err)
-    // Fallback: geojson districts only (names); municipalities from geo later via map
     try {
       const res = await fetch('/data/districts.geojson')
       const geo = await res.json()
@@ -96,6 +95,13 @@ async function loadReferenceData() {
       categories = []
     }
   }
+
+  // Drop Sysselmesteren / Svalbard from selectable districts
+  districtsExtended = districtsExtended.filter(isSelectableDistrict)
+  prefs.districtIds = prefs.districtIds.filter((id) =>
+    districtsExtended.some((d) => String(d.district.id) === String(id)),
+  )
+
   // Enrich empty municipality lists from local geo
   const needGeo = districtsExtended.some((d) => !d.municipalities?.length)
   if (needGeo) {
@@ -119,8 +125,17 @@ async function loadReferenceData() {
   }
 }
 
+function isSelectableDistrict(row) {
+  const id = String(row?.district?.id || '')
+  const name = String(row?.district?.name || '')
+  // Sysselmesteren på Svalbard is not offered as a follow option
+  if (id === '62') return false
+  if (/svalbard|sysselmester/i.test(name)) return false
+  return true
+}
+
 function districtRows() {
-  return [...districtsExtended].sort((a, b) =>
+  return [...districtsExtended].filter(isSelectableDistrict).sort((a, b) =>
     shortDistrictName(a.district.name).localeCompare(shortDistrictName(b.district.name), 'nb'),
   )
 }
@@ -151,7 +166,7 @@ function toggleDistrict(districtId) {
 }
 
 function toggleAllDistricts() {
-  const allIds = districtsExtended.map((d) => String(d.district.id))
+  const allIds = districtRows().map((d) => String(d.district.id))
   const allOn = allIds.length > 0 && allIds.every((id) => prefs.districtIds.includes(id))
   if (allOn) {
     prefs.districtIds = []
@@ -640,12 +655,12 @@ document.getElementById('app-root').addEventListener('click', async (e) => {
   }
 })
 
-// Extra CSS for district row layout
+// Extra CSS for district row layout — gap matches plain kommune rows (checkbox→label)
 const styleBoost = document.createElement('style')
 styleBoost.textContent = `
-.check-row.indent { display: flex; align-items: center; gap: 0; padding-left: 24px; }
+.check-row.indent { display: flex; align-items: center; gap: 16px; padding-left: 24px; }
 .check-hit { border:0; background:transparent; padding:0; cursor:pointer; display:flex; }
-.label-hit { border:0; background:transparent; flex:1; display:flex; align-items:center; gap:8px; padding:0 0 0 8px; font:inherit; font-size:16px; color:inherit; cursor:pointer; text-align:left; min-width:0; }
+.label-hit { border:0; background:transparent; flex:1; display:flex; align-items:center; gap:8px; padding:0; font:inherit; font-size:16px; color:inherit; cursor:pointer; text-align:left; min-width:0; }
 .label-hit .label { flex:1; }
 .chip { font-size:12px; color:var(--pl-action); background:var(--pl-tint); padding:2px 8px; border-radius:999px; white-space:nowrap; }
 `

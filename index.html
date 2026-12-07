@@ -23,7 +23,14 @@
           <div class="phone-screen" id="app-root">
             <!-- Welcome -->
             <section class="screen" id="screen-welcome" data-screen="welcome" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="onboard-body">
                 <img class="onboard-art" src="/assets/illustrations/welcome.png" alt="" width="302" height="302" />
                 <h1 class="onboard-title">Hold deg oppdatert på det som skjer der du bor</h1>
@@ -37,7 +44,14 @@
 
             <!-- Areas intro -->
             <section class="screen" id="screen-areas-intro" data-screen="areas-intro" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="onboard-body">
                 <img class="onboard-art" src="/assets/illustrations/onboarding-areas.png" alt="" width="302" height="302" />
                 <h1 class="onboard-title">Velg hvilke områder og hendelser du vil følge</h1>
@@ -51,9 +65,16 @@
 
             <!-- Districts list -->
             <section class="screen screen-col" id="screen-districts" data-screen="districts" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="screen-scroll">
-                <h1 class="page-title">Hvilke områder ønsker du å følge?</h1>
+                <h1 class="page-title">Hvilke områder<br />ønsker du å følge?</h1>
                 <button type="button" class="map-cta" data-action="open-map">
                   <img src="/assets/icons/map-icon.svg" alt="" width="22" height="22" />
                   <span>Usikker på politidistrikt?</span>
@@ -76,26 +97,38 @@
 
             <!-- Map: exploration only (Figma 473:9761) -->
             <section class="screen screen-map" id="screen-map" data-screen="map" hidden>
-              <div class="status-bar status-bar-on-map" aria-hidden="true">
-                <span class="sb-time">18:21</span><span class="sb-icons"></span>
-              </div>
-              <div class="map-top">
-                <div class="map-top-row">
-                  <button type="button" class="btn-text back-chevron" data-action="back">
-                    <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
-                  </button>
-                  <button type="button" class="btn-text map-norway" id="btn-map-norway" hidden>Norge</button>
+              <div class="map-chrome">
+                <div class="status-bar status-bar-on-map" aria-hidden="true">
+                  <span class="sb-time">18:21</span>
+                  <span class="sb-icons">
+                    <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                    <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                    <span class="sb-battery"
+                      ><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span
+                        class="sb-battery-pct"
+                        >80</span
+                      ></span
+                    >
+                  </span>
                 </div>
-                <div class="map-search" role="search">
-                  <img src="/assets/icons/search.svg" alt="" width="18" height="18" />
-                  <label class="sr-only" for="search-input">Søk etter kommune eller distrikt</label>
-                  <input
-                    id="search-input"
-                    type="search"
-                    autocomplete="off"
-                    placeholder="Søk etter kommune eller distrikt"
-                  />
-                  <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+                <div class="map-top">
+                  <div class="map-top-row">
+                    <button type="button" class="btn-text back-chevron" data-action="back">
+                      <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
+                    </button>
+                    <button type="button" class="btn-text map-norway" id="btn-map-norway" hidden>Norge</button>
+                  </div>
+                  <div class="map-search" role="search">
+                    <img src="/assets/icons/search.svg" alt="" width="18" height="18" />
+                    <label class="sr-only" for="search-input">Søk etter kommune eller distrikt</label>
+                    <input
+                      id="search-input"
+                      type="search"
+                      autocomplete="off"
+                      placeholder="Søk etter kommune eller distrikt"
+                    />
+                    <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+                  </div>
                 </div>
               </div>
               <div id="map" role="application" aria-label="Kart for utforskning av politidistrikt og kommuner"></div>
@@ -103,7 +136,14 @@
 
             <!-- Kommuner -->
             <section class="screen screen-col" id="screen-kommuner" data-screen="kommuner" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="subhead">
                 <button type="button" class="btn-text back-chevron" data-action="back">
                   <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
@@ -125,7 +165,14 @@
 
             <!-- Tema -->
             <section class="screen screen-col" id="screen-tema" data-screen="tema" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="subhead">
                 <button type="button" class="btn-text back-chevron" data-action="back">
                   <img src="/assets/icons/chevron-left.svg" alt="" width="24" height="24" /> Tilbake
@@ -147,7 +194,14 @@
 
             <!-- Notifications -->
             <section class="screen" id="screen-notifications" data-screen="notifications" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="onboard-body">
                 <img class="onboard-art" src="/assets/illustrations/notifications.png" alt="" width="302" height="302" />
                 <h1 class="onboard-title">Bli varslet om hendelsene du er interessert i</h1>
@@ -160,7 +214,14 @@
 
             <!-- Main app -->
             <section class="screen screen-main" id="screen-main" data-screen="main" hidden>
-              <div class="status-bar" aria-hidden="true"><span class="sb-time">18:21</span><span class="sb-icons"></span></div>
+              <div class="status-bar" aria-hidden="true">
+                <span class="sb-time">18:21</span>
+                <span class="sb-icons">
+                  <img class="sb-cellular" src="/assets/icons/sb-cellular.svg" alt="" width="17" height="12" />
+                  <img class="sb-wifi" src="/assets/icons/sb-wifi.svg" alt="" width="16" height="12" />
+                  <span class="sb-battery"><img src="/assets/icons/sb-battery.svg" alt="" width="27" height="13" /><span class="sb-battery-pct">80</span></span>
+                </span>
+              </div>
               <div class="main-scroll" id="main-scroll"></div>
               <nav class="bottom-nav" aria-label="Hovednavigasjon">
                 <button type="button" class="nav-item active" data-tab="following">

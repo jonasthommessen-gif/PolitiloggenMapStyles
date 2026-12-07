@@ -207,6 +207,15 @@ async function loadGeo() {
   if (!dRes.ok || !kRes.ok) throw new Error('Kunne ikke hente geo-data')
   districts = await dRes.json()
   municipalities = await kRes.json()
+  // Hide Sysselmesteren på Svalbard from exploration (not a mainland selectable district)
+  districts = {
+    ...districts,
+    features: districts.features.filter((f) => {
+      const id = String(f.properties?.id || '')
+      const name = String(f.properties?.name || '')
+      return id !== '62' && !/svalbard|sysselmester/i.test(name)
+    }),
+  }
   districtIndex = new Map(districts.features.map((f) => [String(f.properties.id), f]))
   kommuneIndex = new Map(municipalities.features.map((f) => [String(f.properties.id), f]))
   buildSearchIndex()
@@ -325,18 +334,7 @@ export function initMapExplore() {
     dragRotate: false,
     pitchWithRotate: false,
   })
-
-  map.addControl(
-    new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }),
-    'bottom-right',
-  )
-  map.addControl(
-    new maplibregl.AttributionControl({
-      compact: true,
-      customAttribution: '© Politiet / Kartverket · OSM',
-    }),
-    'bottom-left',
-  )
+  // No zoom +/- or attribution chrome — exploration UI matches Figma (pinch/scroll zoom still works)
 
   map.on('load', async () => {
     quietBasemapLabels()
