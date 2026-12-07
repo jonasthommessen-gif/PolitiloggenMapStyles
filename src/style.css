@@ -102,8 +102,9 @@ html[data-viewport='mobile'] .desk {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100%;
-  padding: 24px 16px;
+  min-height: calc(100% - 48px);
+  height: auto;
+  padding: 24px 16px 32px;
   background:
     radial-gradient(120% 80% at 50% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
     linear-gradient(165deg, #e8ecf0 0%, #cfd6de 55%, #b8c1cb 100%);
@@ -124,10 +125,11 @@ html[data-viewport='mobile'] .phone {
 html[data-viewport='mobile'] .phone-frame {
   position: relative;
   width: 390px;
-  height: min(844px, calc(100vh - 48px));
+  height: min(844px, calc(100vh - 96px));
   max-height: 844px;
   border-radius: 48px;
   padding: 12px;
+  /* Keep phone centered below the fixed preview bar */
   background: linear-gradient(160deg, #3a3a3c 0%, #1c1c1e 40%, #0f0f10 100%);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08) inset,
